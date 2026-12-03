@@ -1,0 +1,945 @@
+ReqModel SmartLighteningAndHeatingSystem {
+
+    requirement {
+        Requirement "REQ-F01" {
+            description "The system shall monitor the temperature of each office using dedicated temperature sensors."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R1")
+            category "Monitoring"
+        },
+        Requirement "REQ-F02" {
+            description "The system shall monitor the luminosity of each office using dedicated luminosity sensors."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R2")
+            category "Monitoring"
+        },
+        Requirement "REQ-F03" {
+            description "When valid sensor measurements are available, the Main ESP32 shall transmit them to the primary MQTT broker."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R5", "R27")
+            category "Communication"
+        },
+        Requirement "REQ-F04" {
+            description "Before using sensor readings for control decisions, the system shall validate their validity."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R3", "R29")
+            category "Reliability"
+        },
+        Requirement "REQ-F05" {
+            description "The system shall make the latest valid sensor readings available through the user interface."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R4", "R30")
+            category "User Interface"
+        },
+        Requirement "REQ-F06" {
+            description "When a temperature or luminosity sensor fails, the system shall detect and identify the failure."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R1", "R2")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F07" {
+            description "The system shall allow occupants to configure the desired luminosity level for their office."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R11")
+            category "User Configuration"
+        },
+        Requirement "REQ-F08" {
+            description "When regulating office luminosity, the system shall prioritize the use of natural light."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R6")
+            category "Lighting Control"
+        },
+        Requirement "REQ-F09" {
+            description "When natural luminosity differs from the configured target, the system shall adjust the blinds accordingly."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R6")
+            category "Lighting Control"
+        },
+        Requirement "REQ-F10" {
+            description "When natural lighting is insufficient to reach the configured luminosity level, the system shall adjust artificial lighting."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R7")
+            category "Lighting Control"
+        },
+        Requirement "REQ-F11" {
+            description "The system shall monitor and display the operational status of the blinds and artificial lights."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R6", "R7", "R12")
+            category "Monitoring"
+        },
+        Requirement "REQ-F12" {
+            description "The system shall allow occupants to manually control the blinds."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R10")
+            category "Manual Control"
+        },
+        Requirement "REQ-F13" {
+            description "The system shall allow occupants to manually control artificial lighting."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R7", "R10")
+            category "Manual Control"
+        },
+        Requirement "REQ-F14" {
+            description "When measured luminosity exceeds or falls below the occupant's configured tolerance, the system shall detect the deviation."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R29")
+            category "Deviation Detection"
+        },
+        Requirement "REQ-F15" {
+            description "The system shall allow occupants to configure the desired temperature for their office."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R9", "R11")
+            category "User Configuration"
+        },
+        Requirement "REQ-F16" {
+            description "When the measured temperature differs from the configured target, the system shall control the heater accordingly."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R8", "R9")
+            category "Temperature Control"
+        },
+        Requirement "REQ-F17" {
+            description "The system shall monitor and display the operational status of the heater."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R8", "R12", "R32")
+            category "Monitoring"
+        },
+        Requirement "REQ-F18" {
+            description "The system shall allow occupants to manually control the heater."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R8", "R10")
+            category "Manual Control"
+        },
+        Requirement "REQ-F19" {
+            description "When measured temperature exceeds or falls below the occupant's configured tolerance, the system shall detect the deviation."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R9", "R29")
+            category "Deviation Detection"
+        },
+        Requirement "REQ-F20" {
+            description "The system shall provide a user interface for monitoring environmental conditions and configuring individual office preferences."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R31")
+            category "User Interface"
+        },
+        Requirement "REQ-F21" {
+            description "When the measured temperature exceeds an occupant's configured threshold, the system shall notify that occupant."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R11", "R28", "R29")
+            category "Notifications"
+        },
+        Requirement "REQ-F22" {
+            description "When the measured luminosity exceeds or falls below an occupant's configured thresholds, the system shall notify that occupant."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R11", "R28", "R29")
+            category "Notifications"
+        },
+        Requirement "REQ-F23" {
+            description "When a sensor, ESP32 device, actuator or server failure is detected, the system shall notify the relevant occupant."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R12", "R28")
+            category "Notifications"
+        },
+        Requirement "REQ-F24" {
+            description "When manual control overrides automatic operation, the system shall inform the occupant that the override is active."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R10")
+            category "Notifications"
+        },
+        Requirement "REQ-F25" {
+            description "The system shall display the operational status of the Main ESP32, Redundant ESP32 and servers."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R30")
+            category "Monitoring"
+        },
+        Requirement "REQ-F26" {
+            description "The system shall allow occupants to acknowledge system alerts."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            mitigates ("R28")
+            category "User Interface"
+        },
+        Requirement "REQ-F27" {
+            description "Each office shall contain two ESP32 devices operating in a Main-Redundant configuration."
+            status UnderReview
+            priority Critical
+            verificationMethod Inspection
+            type Functional
+            author "Project Team"
+            mitigates ("R13", "R14")
+            category "Redundancy"
+        },
+        Requirement "REQ-F28" {
+            description "While operating normally, the Redundant ESP32 shall remain in a low-power sleep mode while retaining a defined mechanism for detecting Main ESP32 failures."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R15")
+            category "Energy Efficiency"
+        },
+        Requirement "REQ-F29" {
+            description "The system shall monitor the availability and operational status of the Main ESP32."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R13", "R17")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F30" {
+            description "When the Main ESP32 becomes unavailable or fails, the Redundant ESP32 shall detect the condition."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R13", "R15", "R17")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F31" {
+            description "When a complete Main ESP32 failure is confirmed, the Redundant ESP32 shall automatically take over the Main ESP32 responsibilities."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R13", "R14", "R15", "R18", "R20")
+            category "Redundancy"
+        },
+        Requirement "REQ-F32" {
+            description "When the Main ESP32 recovers, the system shall reintegrate it without allowing conflicting actuator commands."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R18", "R20")
+            category "Fault Recovery"
+        },
+        Requirement "REQ-F33" {
+            description "When the Redundant ESP32 takes over the Main ESP32 responsibilities, the system shall notify the occupants."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            category "Notifications"
+        },
+        Requirement "REQ-F34" {
+            description "Each office shall contain two temperature sensors, with one connected to each ESP32 device."
+            status UnderReview
+            priority Critical
+            verificationMethod Inspection
+            type Functional
+            author "Project Team"
+            mitigates ("R1", "R19")
+            category "Sensor Redundancy"
+        },
+        Requirement "REQ-F35" {
+            description "Each office shall contain two luminosity sensors, with one connected to each ESP32 device."
+            status UnderReview
+            priority Critical
+            verificationMethod Inspection
+            type Functional
+            author "Project Team"
+            mitigates ("R2", "R19")
+            category "Sensor Redundancy"
+        },
+        Requirement "REQ-F36" {
+            description "When a temperature or luminosity sensor connected to the Main ESP32 fails, the Main ESP32 shall identify the affected sensor."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R1", "R2")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F37" {
+            description "When a sensor connected to the Main ESP32 fails but the Main ESP32 remains operational, the Redundant ESP32 shall provide the corresponding sensor measurement to the Main ESP32."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R16", "R19")
+            category "Sensor Redundancy"
+        },
+        Requirement "REQ-F38" {
+            description "When redundant sensor measurements are requested, the Main and Redundant ESP32 devices shall exchange the measurements through Bluetooth."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R5", "R16", "R27")
+            category "Communication"
+        },
+        Requirement "REQ-F39" {
+            description "The system shall identify the source ESP32 and sensor associated with each measurement."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R16")
+            category "Data Identification"
+        },
+        Requirement "REQ-F40" {
+            description "Before using redundant sensor measurements, the system shall validate their freshness and validity."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R3", "R4", "R16", "R19")
+            category "Data Integrity"
+        },
+        Requirement "REQ-F41" {
+            description "The primary server shall use an MQTT broker to receive and distribute sensor measurements."
+            status UnderReview
+            priority Critical
+            verificationMethod Inspection
+            type Functional
+            author "Project Team"
+            mitigates ("R21")
+            category "Server Communication"
+        },
+        Requirement "REQ-F42" {
+            description "The system shall include a secondary backup server implemented in Python."
+            status UnderReview
+            priority High
+            verificationMethod Inspection
+            type Functional
+            author "Project Team"
+            mitigates ("R22")
+            category "Server Redundancy"
+        },
+        Requirement "REQ-F43" {
+            description "When the primary MQTT broker becomes unavailable, the system shall detect the failure."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R21", "R24")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F44" {
+            description "When the primary MQTT broker becomes unavailable and the secondary server is available, the system shall activate communication through the secondary Python server."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R21", "R22", "R24")
+            category "Server Failover"
+        },
+        Requirement "REQ-F45" {
+            description "When communicating with the secondary Python server, the ESP32 devices shall use HTTPS."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R23", "R24", "R26", "R27")
+            category "Communication"
+        },
+        Requirement "REQ-F46" {
+            description "When communication switches from the primary MQTT broker to the secondary server, the system shall notify the occupants."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type Functional
+            author "Project Team"
+            category "Notifications"
+        },
+        Requirement "REQ-F47" {
+            description "When the primary MQTT broker becomes available again, the system shall restore communication with it according to the defined recovery procedure."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R25")
+            category "Fault Recovery"
+        },
+        Requirement "REQ-F48" {
+            description "During server failover and recovery, the system shall maintain consistency between sensor measurements and occupant preferences."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R25")
+            category "Data Consistency"
+        },
+        Requirement "REQ-F49" {
+            description "The Main ESP32 shall provide a digital status signal through a wired connection to the Redundant ESP32, maintaining the signal HIGH while it is operational."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R17")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F50" {
+            description "While the digital status signal from the Main ESP32 is HIGH, the Redundant ESP32 shall remain in sleep mode. When the signal changes to LOW, the Redundant ESP32 shall wake up and initiate the Main ESP32 failure assessment."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R15", "R17")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F51" {
+            description "When the Redundant ESP32 wakes up after detecting a LOW status signal, it shall verify the Main ESP32 failure before taking over its responsibilities and ensure that only one ESP32 has authority to control the actuators."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R18")
+            category "Failover and Actuator Safety"
+        },
+        Requirement "REQ-F52" {
+            description "When both the primary and secondary servers are unavailable, the system shall temporarily store sensor measurements locally."
+            status UnderReview
+            priority Medium
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R27")
+            category "Data Storage"
+        },
+        Requirement "REQ-F53" {
+            description "The system shall monitor the availability of both the primary MQTT broker and the secondary Python server."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R22", "R24")
+            category "Fault Detection"
+        },
+        Requirement "REQ-F54" {
+            description "The system shall synchronize occupant preferences between the primary and secondary servers."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            mitigates ("R25", "R31")
+            category "Data Consistency"
+        },
+        Requirement "REQ-F55" {
+            description "After a failure or manual override ends, the system shall follow a defined recovery procedure before resuming automatic control."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type Functional
+            author "Project Team"
+            category "Fault Recovery"
+        },
+        Requirement "REQ-NF01" {
+            description "The system shall remain operational when one ESP32 device fails, provided that the remaining device is operational and capable of performing the required functions."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R13", "R14", "R20")
+            category "Reliability"
+        },
+        Requirement "REQ-NF02" {
+            description "The system shall maintain environmental monitoring through the secondary server whenever the primary MQTT broker is unavailable and the secondary server is operational."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R21", "R24")
+            category "Reliability"
+        },
+        Requirement "REQ-NF03" {
+            description "The system shall process sensor measurements and control commands within the response-time limits defined for the project."
+            status UnderReview
+            priority Medium
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            category "Performance"
+        },
+        Requirement "REQ-NF04" {
+            description "The Redundant ESP32 shall minimize energy consumption while retaining the ability to detect Main ESP32 failures."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R15")
+            category "Energy Efficiency"
+        },
+        Requirement "REQ-NF05" {
+            description "The system shall encrypt communication between ESP32 devices and the secondary server using HTTPS."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R23", "R26")
+            category "Security"
+        },
+        Requirement "REQ-NF06" {
+            description "The MQTT broker shall enforce authentication and access control for connected devices and clients."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R26")
+            category "Security"
+        },
+        Requirement "REQ-NF07" {
+            description "The system shall preserve the integrity of sensor measurements and control commands during communication."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R5", "R23", "R27")
+            category "Data Integrity"
+        },
+        Requirement "REQ-NF08" {
+            description "The system shall record relevant system failures, recovery events and server failovers."
+            status UnderReview
+            priority Medium
+            verificationMethod Inspection
+            type NonFunctional
+            author "Project Team"
+            category "Logging"
+        },
+        Requirement "REQ-NF09" {
+            description "The user interface shall present environmental conditions and system status in a clear and understandable manner."
+            status UnderReview
+            priority Medium
+            verificationMethod Demonstration
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R30")
+            category "Usability"
+        },
+        Requirement "REQ-NF10" {
+            description "The system architecture shall support the addition of further offices without requiring major architectural changes."
+            status UnderReview
+            priority Medium
+            verificationMethod Analysis
+            type NonFunctional
+            author "Project Team"
+            category "Scalability"
+        },
+        Requirement "REQ-NF11" {
+            description "The system shall prevent the Main and Redundant ESP32 devices from simultaneously issuing conflicting actuator commands."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R10", "R18")
+            category "Reliability"
+        },
+        Requirement "REQ-NF12" {
+            description "The system shall provide the operational status of sensors, actuators, ESP32 devices and servers."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R30", "R32")
+            category "Observability"
+        },
+        Requirement "REQ-NF13" {
+            description "The system shall reject sensor measurements older than a predefined maximum age."
+            status UnderReview
+            priority High
+            verificationMethod Test
+            type NonFunctional
+            author "Project Team"
+            mitigates ("R3", "R4")
+            category "Data Integrity"
+        },
+        Requirement "REQ-S01" {
+            description "At any time, the system shall ensure that only one ESP32 device has authority to issue actuator commands."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Safety
+            author "Project Team"
+            mitigates ("R10", "R18", "R31")
+            category "Actuator Safety"
+        },
+        Requirement "REQ-S02" {
+            description "The system shall enforce predefined safety temperature limits independently of the occupant's configured temperature preferences."
+            status UnderReview
+            priority Critical
+            verificationMethod Test
+            type Safety
+            author "Project Team"
+            mitigates ("R8", "R9")
+            category "Temperature Safety"
+        },
+        Requirement "REQ-INT01" {
+            description "The user interface shall clearly distinguish between physically enabled and disabled actuators."
+            status UnderReview
+            priority High
+            verificationMethod Demonstration
+            type Interface
+            author "Project Team"
+            mitigates ("R32")
+            category "Simulation Status"
+        },
+        Requirement "REQ-D01" {
+            description "Each sensor measurement shall include its source device, sensor identifier and timestamp."
+            status UnderReview
+            priority High
+            verificationMethod Inspection
+            type Data
+            author "Project Team"
+            mitigates ("R3", "R4", "R27")
+            category "Data Identification"
+        }
+    }
+
+    hazard {
+        Hazard "H1" {
+            description "Incorrect Temperature Measurement: The system receives an incorrect temperature measurement from one or more sensors. Potential consequences: incorrect heating decisions, uncomfortable office conditions or potentially unsafe temperatures."
+            leadsTo ("R1", "R3", "R4")
+        },
+        Hazard "H2" {
+            description "Incorrect Luminosity Measurement: The system receives an incorrect luminosity measurement from one or more sensors. Potential consequences: incorrect blind and lighting adjustments, resulting in insufficient or excessive illumination."
+            leadsTo ("R2", "R3", "R4")
+        },
+        Hazard "H3" {
+            description "Loss of Environmental Monitoring: The system becomes unable to obtain reliable temperature or luminosity measurements. Potential consequences: automatic environmental control may operate without valid information or become unavailable."
+            leadsTo ("R1", "R2", "R13", "R14", "R15")
+        },
+        Hazard "H4" {
+            description "Excessive Heating: The heater remains activated beyond the required temperature or safety limits. Potential consequences: overheating, uncomfortable office conditions, equipment damage or potential fire hazard."
+            leadsTo ("R8", "R9", "R10")
+        },
+        Hazard "H5" {
+            description "Insufficient Heating: The heater fails to activate or provide sufficient heating when required. Potential consequences: office temperature remains below the desired level, causing discomfort."
+            leadsTo ("R8", "R9")
+        },
+        Hazard "H6" {
+            description "Incorrect Lighting Conditions: The system provides insufficient or excessive artificial or natural lighting. Potential consequences: visual discomfort, reduced working conditions and unnecessary energy consumption."
+            leadsTo ("R6", "R7", "R9", "R11")
+        },
+        Hazard "H7" {
+            description "Blind Actuator Malfunction: The blind actuator fails to move, stops unexpectedly or moves beyond its intended position. Potential consequences: incorrect natural lighting levels, mechanical damage or inability to regulate sunlight."
+            leadsTo ("R6", "R12")
+        },
+        Hazard "H8" {
+            description "Conflicting Actuator Commands: Different control sources issue incompatible commands to the same actuator. Potential consequences: unpredictable actuator behaviour, incorrect heating or lighting conditions and possible equipment damage."
+            leadsTo ("R10", "R18")
+        },
+        Hazard "H9" {
+            description "Main and Redundant ESP32 Simultaneously Controlling Actuators: Both ESP32 devices assume control authority and issue actuator commands simultaneously. Potential consequences: conflicting commands and uncontrolled or unpredictable environmental regulation."
+            leadsTo ("R17", "R18")
+        },
+        Hazard "H10" {
+            description "Failure of Both ESP32 Devices: Both the Main and Redundant ESP32 devices become unavailable. Potential consequences: complete loss of local environmental monitoring and automated control."
+            leadsTo ("R13", "R14", "R20")
+        },
+        Hazard "H11" {
+            description "Redundant ESP32 Fails to Wake Up: The Redundant ESP32 remains in sleep mode after the Main ESP32 fails. Potential consequences: redundancy is unavailable and the system cannot perform the expected automatic takeover."
+            leadsTo ("R14", "R15")
+        },
+        Hazard "H12" {
+            description "Incorrect Redundant Sensor Data: The Redundant ESP32 provides inaccurate, invalid or outdated sensor measurements. Potential consequences: incorrect environmental control decisions based on unreliable redundant measurements."
+            leadsTo ("R16", "R19", "R27")
+        },
+        Hazard "H13" {
+            description "Incorrect Failover Activation: The Redundant ESP32 takes over control without a genuine Main ESP32 failure. Potential consequences: unnecessary control switching, interrupted communication or simultaneous control authority."
+            leadsTo ("R16", "R17", "R18")
+        },
+        Hazard "H14" {
+            description "Loss of Monitoring During Failover: Environmental monitoring is interrupted while control responsibilities are transferred from the Main to the Redundant ESP32. Potential consequences: temporary loss of reliable environmental measurements and delayed control decisions."
+            leadsTo ("R15", "R20")
+        },
+        Hazard "H15" {
+            description "Loss of Primary Server: The primary MQTT broker becomes unavailable. Potential consequences: sensor data transmission and remote monitoring through the primary server are interrupted."
+            leadsTo ("R21", "R24", "R27")
+        },
+        Hazard "H16" {
+            description "Loss of Both Servers: Both the primary MQTT broker and secondary Python server become unavailable. Potential consequences: loss of remote communication, monitoring and data availability."
+            leadsTo ("R21", "R22", "R24")
+        },
+        Hazard "H17" {
+            description "Inconsistent System State During Server Switching: Sensor measurements or occupant preferences differ between the primary and secondary servers. Potential consequences: incorrect control decisions, outdated preferences or inconsistent environmental information."
+            leadsTo ("R25", "R27")
+        },
+        Hazard "H18" {
+            description "Unauthorized Control Through Communication Interfaces: An unauthorized entity sends commands through the communication interfaces or accesses system components. Potential consequences: unintended actuator activation, unsafe heating or lighting conditions and loss of system integrity."
+            leadsTo ("R26", "R31")
+        },
+        Hazard "H19" {
+            description "Loss or Corruption of Communication Data: Sensor measurements or control commands are lost, duplicated or corrupted during transmission. Potential consequences: incorrect environmental information, missing commands or unpredictable system behaviour."
+            leadsTo ("R16", "R23", "R27")
+        },
+        Hazard "H20" {
+            description "Occupant Not Informed of Dangerous Conditions: The system fails to notify occupants when environmental conditions exceed important configured thresholds. Potential consequences: potentially unsafe or uncomfortable conditions may remain unnoticed."
+            leadsTo ("R28", "R29")
+        },
+        Hazard "H21" {
+            description "Incorrect Environmental Information Displayed: The user interface displays inaccurate, outdated or invalid environmental measurements. Potential consequences: occupants may make incorrect decisions based on misleading information."
+            leadsTo ("R3", "R4", "R30")
+        },
+        Hazard "H22" {
+            description "Manual Control Causes Unsafe Conditions: An occupant manually activates an actuator in a way that creates an unsafe environmental condition. Potential consequences: excessive heating, inappropriate lighting or violation of system safety limits."
+            leadsTo ("R10", "R11", "R31")
+        },
+        Hazard "H23" {
+            description "Incorrect Actuator Status Representation: The user interface incorrectly represents the physical state of an actuator, particularly when it is simulated or disabled. Potential consequences: occupants may believe an actuator is operating physically when it is not, leading to incorrect decisions."
+            leadsTo ("R30", "R32")
+        }
+    }
+
+    risk {
+        Risk "R1" {
+            description "Temperature Sensor Failure: A temperature sensor may stop working, resulting in missing temperature measurements."
+            level High
+        },
+        Risk "R2" {
+            description "Luminosity Sensor Failure: A luminosity sensor may stop working, resulting in missing luminosity measurements."
+            level Medium
+        },
+        Risk "R3" {
+            description "Inaccurate Sensor Readings: Sensors may provide incorrect measurements, causing inappropriate environmental control decisions."
+            level High
+        },
+        Risk "R4" {
+            description "Outdated Sensor Data: The system may use outdated measurements, resulting in incorrect temperature or lighting adjustments."
+            level High
+        },
+        Risk "R5" {
+            description "Sensor Communication Failure: Communication problems may prevent sensor measurements from reaching the Main ESP32."
+            level High
+        },
+        Risk "R6" {
+            description "Incorrect Blind Position: The blinds may move to an incorrect position, causing excessive or insufficient natural lighting."
+            level Medium
+        },
+        Risk "R7" {
+            description "Artificial Lighting Malfunction: Artificial lights may fail to activate or deactivate correctly, resulting in unsuitable office lighting conditions."
+            level Medium
+        },
+        Risk "R8" {
+            description "Heater Malfunction: The heater may fail to operate correctly, causing excessive or insufficient heating."
+            level High
+        },
+        Risk "R9" {
+            description "Incorrect Temperature Regulation: Incorrect measurements or control decisions may cause the office temperature to differ significantly from the desired temperature."
+            level High
+        },
+        Risk "R10" {
+            description "Conflicting Manual and Automatic Commands: Manual and automatic commands may conflict, causing unpredictable actuator behaviour."
+            level High
+        },
+        Risk "R11" {
+            description "Incorrect Threshold Configuration: Occupants may configure inappropriate temperature or luminosity thresholds, resulting in unsuitable alerts or environmental conditions."
+            level Medium
+        },
+        Risk "R12" {
+            description "Actuator Failure Detection Failure: The system may fail to detect a malfunctioning blind, light or heater actuator."
+            level High
+        },
+        Risk "R13" {
+            description "Main ESP32 Failure: The Main ESP32 may fail completely, interrupting normal sensor communication and environmental control."
+            level High
+        },
+        Risk "R14" {
+            description "Redundant ESP32 Failure: The Redundant ESP32 may fail, preventing redundancy and automatic takeover if the Main ESP32 becomes unavailable."
+            level High
+        },
+        Risk "R15" {
+            description "Redundant ESP32 Wake-Up Failure: The Redundant ESP32 may fail to wake up when the Main ESP32 becomes unavailable, preventing failover."
+            level High
+        },
+        Risk "R16" {
+            description "Bluetooth Communication Failure: Bluetooth communication between the Main and Redundant ESP32 devices may fail, preventing the exchange of redundant sensor readings."
+            level High
+        },
+        Risk "R17" {
+            description "False Main ESP32 Failure Detection: The Redundant ESP32 may incorrectly identify the Main ESP32 as unavailable due to temporary communication interruptions."
+            level High
+        },
+        Risk "R18" {
+            description "Split-Brain Condition: Both ESP32 devices may consider themselves the active controller and issue conflicting actuator commands."
+            level Critical
+        },
+        Risk "R19" {
+            description "Redundant Sensor Inaccuracy: The Redundant ESP32 may provide inaccurate measurements, causing incorrect environmental control decisions."
+            level High
+        },
+        Risk "R20" {
+            description "Incomplete Failover: The Redundant ESP32 may take over only partially, leaving some monitoring or control functions unavailable."
+            level High
+        },
+        Risk "R21" {
+            description "MQTT Broker Failure: The primary MQTT broker may become unavailable, interrupting normal sensor data transmission."
+            level High
+        },
+        Risk "R22" {
+            description "Secondary Server Failure: The secondary Python server may become unavailable when the primary MQTT broker fails."
+            level High
+        },
+        Risk "R23" {
+            description "HTTPS Communication Failure: HTTPS communication between the ESP32 devices and the secondary server may fail, preventing data transmission."
+            level High
+        },
+        Risk "R24" {
+            description "Server Failover Failure: The system may fail to switch to the secondary Python server when the primary MQTT broker becomes unavailable."
+            level Critical
+        },
+        Risk "R25" {
+            description "Data Inconsistency During Failover: Sensor measurements or occupant preferences may become inconsistent between the primary and secondary servers during failover or recovery."
+            level High
+        },
+        Risk "R26" {
+            description "Unauthorized Server Access: An unauthorized entity may access the servers or communication interfaces and interfere with system operation."
+            level Critical
+        },
+        Risk "R27" {
+            description "Communication Data Loss: Sensor measurements or control commands may be lost, duplicated or corrupted during transmission."
+            level High
+        },
+        Risk "R28" {
+            description "Alert Not Delivered: The notification service may fail to deliver important temperature, luminosity or system failure alerts to occupants."
+            level Medium
+        },
+        Risk "R29" {
+            description "False Alert: The system may generate unnecessary or incorrect alerts due to inaccurate measurements or incorrect threshold configuration."
+            level Medium
+        },
+        Risk "R30" {
+            description "Incorrect Device Status Display: The user interface may display outdated or incorrect information about sensors, actuators, ESP32 devices or servers."
+            level Medium
+        },
+        Risk "R31" {
+            description "Unauthorized User Interaction: An unauthorized user may access the interface and change environmental settings or actuator states."
+            level High
+        },
+        Risk "R32" {
+            description "Simulation Status Misrepresentation: The system may incorrectly indicate that a simulated or disabled actuator is physically operating, misleading occupants about the actual system state."
+            level Medium
+        }
+    }
+}

@@ -1,0 +1,330 @@
+UCModel SmartLighteningAndHeatingSystem_UseCases {
+    displayRefine true
+
+    usecase {
+        UseCase UC1 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F01",
+                    "SmartLighteningAndHeatingSystem.REQ-F03",
+                    "SmartLighteningAndHeatingSystem.REQ-F04",
+                    "SmartLighteningAndHeatingSystem.REQ-F05")
+            description "Monitor Office Temperature"
+            actors (TemperatureSensor)
+        },
+        UseCase UC2 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F02",
+                    "SmartLighteningAndHeatingSystem.REQ-F03",
+                    "SmartLighteningAndHeatingSystem.REQ-F04",
+                    "SmartLighteningAndHeatingSystem.REQ-F05")
+            description "Monitor Office Luminosity"
+            actors (LuminositySensor)
+        },
+        UseCase UC3 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F04",
+                    "SmartLighteningAndHeatingSystem.REQ-F39",
+                    "SmartLighteningAndHeatingSystem.REQ-F40",
+                    "SmartLighteningAndHeatingSystem.REQ-NF13",
+                    "SmartLighteningAndHeatingSystem.REQ-D01")
+            description "Validate Sensor Readings"
+            actors (MainESP32)
+        },
+        UseCase UC4 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F05",
+                    "SmartLighteningAndHeatingSystem.REQ-F20",
+                    "SmartLighteningAndHeatingSystem.REQ-NF09")
+            description "View Environmental Conditions"
+            actors (OfficeOccupant)
+        },
+        UseCase UC5 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F06",
+                    "SmartLighteningAndHeatingSystem.REQ-F36")
+            description "Detect Sensor Failure"
+            actors (MainESP32)
+        },
+        UseCase UC6 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F07",
+                    "SmartLighteningAndHeatingSystem.REQ-F20",
+                    "SmartLighteningAndHeatingSystem.REQ-F54")
+            description "Configure Desired Luminosity"
+            actors (OfficeOccupant)
+        },
+        UseCase UC7 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F08",
+                    "SmartLighteningAndHeatingSystem.REQ-F09",
+                    "SmartLighteningAndHeatingSystem.REQ-F14",
+                    "SmartLighteningAndHeatingSystem.REQ-S01")
+            description "Automatically Adjust Blinds"
+            actors (MainESP32, BlindActuator)
+        },
+        UseCase UC8 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F08",
+                    "SmartLighteningAndHeatingSystem.REQ-F10",
+                    "SmartLighteningAndHeatingSystem.REQ-F14",
+                    "SmartLighteningAndHeatingSystem.REQ-S01")
+            description "Automatically Control Artificial Lighting"
+            actors (MainESP32, ArtificialLightActuator)
+        },
+        UseCase UC9 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F12",
+                    "SmartLighteningAndHeatingSystem.REQ-F24",
+                    "SmartLighteningAndHeatingSystem.REQ-NF11",
+                    "SmartLighteningAndHeatingSystem.REQ-S01")
+            description "Manually Control Blinds"
+            actors (OfficeOccupant, BlindActuator)
+        },
+        UseCase UC10 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F13",
+                    "SmartLighteningAndHeatingSystem.REQ-F24",
+                    "SmartLighteningAndHeatingSystem.REQ-NF11",
+                    "SmartLighteningAndHeatingSystem.REQ-S01")
+            description "Manually Control Artificial Lighting"
+            actors (OfficeOccupant, ArtificialLightActuator)
+        },
+        UseCase UC11 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F14",
+                    "SmartLighteningAndHeatingSystem.REQ-F40",
+                    "SmartLighteningAndHeatingSystem.REQ-NF13")
+            description "Detect Luminosity Deviation"
+            actors (MainESP32)
+        },
+        UseCase UC12 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F22",
+                    "SmartLighteningAndHeatingSystem.REQ-F23")
+            description "Notify Luminosity Deviation"
+            actors (NotificationService, OfficeOccupant)
+        },
+        UseCase UC13 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F15",
+                    "SmartLighteningAndHeatingSystem.REQ-F20",
+                    "SmartLighteningAndHeatingSystem.REQ-F54")
+            description "Configure Desired Temperature"
+            actors (OfficeOccupant)
+        },
+        UseCase UC14 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F16",
+                    "SmartLighteningAndHeatingSystem.REQ-S02")
+            description "Automatically Control Heater"
+            actors (MainESP32, HeaterActuator)
+        },
+        UseCase UC15 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F18",
+                    "SmartLighteningAndHeatingSystem.REQ-F24",
+                    "SmartLighteningAndHeatingSystem.REQ-S02")
+            description "Manually Control Heater"
+            actors (OfficeOccupant, HeaterActuator)
+        },
+        UseCase UC16 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F19",
+                    "SmartLighteningAndHeatingSystem.REQ-F40",
+                    "SmartLighteningAndHeatingSystem.REQ-NF13")
+            description "Detect Temperature Deviation"
+            actors (MainESP32)
+        },
+        UseCase UC17 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F21",
+                    "SmartLighteningAndHeatingSystem.REQ-F23")
+            description "Notify Temperature Deviation"
+            actors (NotificationService, OfficeOccupant)
+        },
+        UseCase UC18 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F25",
+                    "SmartLighteningAndHeatingSystem.REQ-NF12",
+                    "SmartLighteningAndHeatingSystem.REQ-INT01")
+            description "View Device and System Status"
+            actors (OfficeOccupant)
+        },
+        UseCase UC19 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F23",
+                    "SmartLighteningAndHeatingSystem.REQ-F33",
+                    "SmartLighteningAndHeatingSystem.REQ-F46")
+            description "Receive System Alerts"
+            actors (OfficeOccupant, NotificationService)
+        },
+        UseCase UC20 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F26")
+            description "Acknowledge System Alert"
+            actors (OfficeOccupant)
+        },
+        UseCase UC21 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F12",
+                    "SmartLighteningAndHeatingSystem.REQ-F13",
+                    "SmartLighteningAndHeatingSystem.REQ-F18",
+                    "SmartLighteningAndHeatingSystem.REQ-F24",
+                    "SmartLighteningAndHeatingSystem.REQ-F55")
+            description "Override Automatic Control"
+            actors (OfficeOccupant, MainESP32)
+        },
+        UseCase UC22 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F29",
+                    "SmartLighteningAndHeatingSystem.REQ-F49",
+                    "SmartLighteningAndHeatingSystem.REQ-F50")
+            description "Monitor Main ESP32 Availability"
+            actors (RedundantESP32, MainESP32)
+        },
+        UseCase UC23 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F27",
+                    "SmartLighteningAndHeatingSystem.REQ-F28",
+                    "SmartLighteningAndHeatingSystem.REQ-F30",
+                    "SmartLighteningAndHeatingSystem.REQ-F31",
+                    "SmartLighteningAndHeatingSystem.REQ-F50",
+                    "SmartLighteningAndHeatingSystem.REQ-F51",
+                    "SmartLighteningAndHeatingSystem.REQ-NF04",
+                    "SmartLighteningAndHeatingSystem.REQ-S01")
+            description "Activate Redundant ESP32"
+            actors (RedundantESP32, MainESP32)
+        },
+        UseCase UC24 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F32",
+                    "SmartLighteningAndHeatingSystem.REQ-F55")
+            description "Recover Main ESP32 Operation"
+            actors (MainESP32, RedundantESP32)
+        },
+        UseCase UC25 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F34",
+                    "SmartLighteningAndHeatingSystem.REQ-F35",
+                    "SmartLighteningAndHeatingSystem.REQ-F36")
+            description "Detect Main ESP32 Sensor Failure"
+            actors (MainESP32, TemperatureSensor, LuminositySensor)
+        },
+        UseCase UC26 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F37",
+                    "SmartLighteningAndHeatingSystem.REQ-F38")
+            description "Request Redundant Sensor Readings"
+            actors (MainESP32, RedundantESP32)
+        },
+        UseCase UC27 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F34",
+                    "SmartLighteningAndHeatingSystem.REQ-F35",
+                    "SmartLighteningAndHeatingSystem.REQ-F37",
+                    "SmartLighteningAndHeatingSystem.REQ-F38",
+                    "SmartLighteningAndHeatingSystem.REQ-D01")
+            description "Provide Redundant Sensor Readings"
+            actors (RedundantESP32, MainESP32, TemperatureSensor, LuminositySensor)
+        },
+        UseCase UC28 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F39",
+                    "SmartLighteningAndHeatingSystem.REQ-F40",
+                    "SmartLighteningAndHeatingSystem.REQ-NF13",
+                    "SmartLighteningAndHeatingSystem.REQ-D01")
+            description "Validate Redundant Sensor Readings"
+            actors (MainESP32)
+        },
+        UseCase UC29 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F03",
+                    "SmartLighteningAndHeatingSystem.REQ-F41",
+                    "SmartLighteningAndHeatingSystem.REQ-NF07",
+                    "SmartLighteningAndHeatingSystem.REQ-D01")
+            description "Publish Sensor Data to MQTT Broker"
+            actors (MainESP32, MQTTBroker)
+        },
+        UseCase UC30 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F43",
+                    "SmartLighteningAndHeatingSystem.REQ-F53")
+            description "Monitor Primary Server Availability"
+            actors (MainESP32, MQTTBroker)
+        },
+        UseCase UC31 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F42",
+                    "SmartLighteningAndHeatingSystem.REQ-F44",
+                    "SmartLighteningAndHeatingSystem.REQ-F53")
+            description "Activate Secondary Server Communication"
+            actors (MainESP32, SecondaryPythonServer)
+        },
+        UseCase UC32 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F42",
+                    "SmartLighteningAndHeatingSystem.REQ-F45",
+                    "SmartLighteningAndHeatingSystem.REQ-NF05",
+                    "SmartLighteningAndHeatingSystem.REQ-NF07")
+            description "Communicate with Secondary Server"
+            actors (ESP32Device, SecondaryPythonServer)
+        },
+        UseCase UC33 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F47",
+                    "SmartLighteningAndHeatingSystem.REQ-F48",
+                    "SmartLighteningAndHeatingSystem.REQ-F54")
+            description "Restore Primary Server Communication"
+            actors (MainESP32, MQTTBroker, SecondaryPythonServer)
+        },
+        UseCase UC34 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F48",
+                    "SmartLighteningAndHeatingSystem.REQ-F54")
+            description "Synchronize Server Data"
+            actors (PrimaryServer, SecondaryPythonServer)
+        },
+        UseCase UC35 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F11",
+                    "SmartLighteningAndHeatingSystem.REQ-F17",
+                    "SmartLighteningAndHeatingSystem.REQ-F23")
+            description "Detect Actuator Failure"
+            actors (MainESP32, BlindActuator, ArtificialLightActuator, HeaterActuator)
+        },
+        UseCase UC36 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F23",
+                    "SmartLighteningAndHeatingSystem.REQ-NF08")
+            description "Notify Maintenance Services"
+            actors (SystemAdministrator, NotificationService)
+        },
+        UseCase UC37 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-NF08")
+            description "Log System Failure and Recovery Events"
+            actors (System, LoggingService)
+        },
+        UseCase UC38 {
+            refine ("SmartLighteningAndHeatingSystem.REQ-F17",
+                    "SmartLighteningAndHeatingSystem.REQ-NF12",
+                    "SmartLighteningAndHeatingSystem.REQ-INT01")
+            description "Display Simulation and Actuator Status"
+            actors (OfficeOccupant)
+        }
+    }
+
+    actor {
+        Actor TemperatureSensor {
+            usecases (UC1)
+        },
+        Actor LuminositySensor {
+            usecases (UC2)
+        },
+        Actor MainESP32 {
+            usecases (UC3, UC5, UC7, UC8, UC11, UC14, UC16, UC21, UC22, UC23, UC24, UC25, UC26, UC27, UC28, UC29, UC30, UC31, UC33, UC35)
+        },
+        Actor OfficeOccupant {
+            usecases (UC4, UC6, UC9, UC10, UC12, UC13, UC15, UC17, UC18, UC19, UC20, UC21, UC38)
+        },
+        Actor BlindActuator {
+            usecases (UC7, UC9, UC35)
+        },
+        Actor ArtificialLightActuator {
+            usecases (UC8, UC10, UC35)
+        },
+        Actor NotificationService {
+            usecases (UC12, UC17, UC19, UC36)
+        },
+        Actor HeaterActuator {
+            usecases (UC14, UC15, UC35)
+        },
+        Actor RedundantESP32 {
+            usecases (UC22, UC23, UC24, UC26, UC27)
+        },
+        Actor MQTTBroker {
+            usecases (UC29, UC30, UC33)
+        },
+        Actor ESP32Device {
+            usecases (UC32)
+        },
+        Actor SecondaryPythonServer {
+            usecases (UC31, UC32, UC33, UC34)
+        },
+        Actor PrimaryServer {
+            usecases (UC34)
+        },
+        Actor SystemAdministrator {
+            usecases (UC36)
+        },
+        Actor System {
+            usecases (UC37)
+        },
+        Actor LoggingService {
+            usecases (UC37)
+        }
+    }
+}
