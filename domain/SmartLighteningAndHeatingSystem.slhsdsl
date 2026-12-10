@@ -1,0 +1,155 @@
+SlhsModel CISTER_SLHS {
+    buildingName "CISTER_Building_Floor3"
+
+    mqttBroker MQTTBroker PrimaryMQTTBroker {
+        host "192.168.1.10"
+        port 1883
+    }
+
+    minimumServiceServer MinimumServiceServer BackupPythonServer {
+        host "192.168.1.11"
+        port 8443
+        status NON_ACTIVE
+        dataSynchronized true
+    }
+
+    nodeRedServer NodeRedServer MainNodeRedServer {
+        host "192.168.1.12"
+        port 1880
+        dbConnection "sqlite:///data/slhs_preferences.db"
+        status IN_SERVICE
+        mqttBrokerConnection PrimaryMQTTBroker
+    }
+
+    rooms {
+        Room Office_301 {
+            userPreferencesTopic "/CISTER_Building_Floor3/Office_301/userPreferences"
+            deviceDataTopic "/CISTER_Building_Floor3/Office_301/deviceData"
+            activeDevice MainESP32_301
+
+            devices {
+                ESP32Device MainESP32_301 {
+                    macAddress "AA:BB:CC:DD:01:01"
+                    role MAIN
+                    status ONLINE
+                    active true
+                    bleConnected true
+                    temperatureMargin 2.5
+                    peer RedundantESP32_301
+
+                    temperatureSensor TemperatureSensor TempSensor_301_Main {
+                        temperature 21.8
+                        working true
+                    }
+
+                    luminositySensor LuminositySensor LumSensor_301_Main {
+                        luminosity 420.5
+                        working true
+                    }
+                }
+
+                ESP32Device RedundantESP32_301 {
+                    macAddress "AA:BB:CC:DD:01:02"
+                    role REDUNDANT
+                    status SLEEPING
+                    active false
+                    bleConnected true
+                    temperatureMargin 2.5
+                    peer MainESP32_301
+
+                    temperatureSensor TemperatureSensor TempSensor_301_Red {
+                        temperature 21.7
+                        working true
+                    }
+
+                    luminositySensor LuminositySensor LumSensor_301_Red {
+                        luminosity 418.0
+                        working true
+                    }
+                }
+            }
+
+            blindActuator BlindActuator Blinds_301 {
+                angle 45.0
+            }
+
+            artificialLight ArtificialLight CeilingLights_301 {
+                brightness 30
+            }
+
+            heater Heater Radiator_301 {
+                on false
+            }
+
+            preferences Preferences Prefs_301 {
+                targetTemperature 22.0
+                targetLuminosity 450
+            }
+        }
+
+        Room Office_302 {
+            userPreferencesTopic "/CISTER_Building_Floor3/Office_302/userPreferences"
+            deviceDataTopic "/CISTER_Building_Floor3/Office_302/deviceData"
+            activeDevice RedundantESP32_302
+
+            devices {
+                ESP32Device MainESP32_302 {
+                    macAddress "AA:BB:CC:DD:02:01"
+                    role MAIN
+                    status OFFLINE
+                    active false
+                    bleConnected false
+                    temperatureMargin 3.0
+                    peer RedundantESP32_302
+
+                    temperatureSensor TemperatureSensor TempSensor_302_Main {
+                        temperature 0.0
+                        working false
+                    }
+
+                    luminositySensor LuminositySensor LumSensor_302_Main {
+                        luminosity 0.0
+                        working false
+                    }
+                }
+
+                ESP32Device RedundantESP32_302 {
+                    macAddress "AA:BB:CC:DD:02:02"
+                    role REDUNDANT
+                    status ONLINE
+                    active true
+                    bleConnected false
+                    temperatureMargin 3.0
+                    peer MainESP32_302
+
+                    temperatureSensor TemperatureSensor TempSensor_302_Red {
+                        temperature 19.2
+                        working true
+                    }
+
+                    luminositySensor LuminositySensor LumSensor_302_Red {
+                        luminosity 210.0
+                        working true
+                    }
+                }
+            }
+
+            blindActuator BlindActuator Blinds_302 {
+                angle 90.0
+            }
+
+            artificialLight ArtificialLight CeilingLights_302 {
+                brightness 80
+            }
+
+            heater Heater Radiator_302 {
+                on true
+            }
+
+            preferences Preferences Prefs_302 {
+                targetTemperature 21.5
+                targetLuminosity 500
+            }
+        }
+    }
+}
